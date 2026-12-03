@@ -29,6 +29,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add public/season-2026-27.json public/recent-boxscores.json
+          if [ -f public/standings-2026-27.json ]; then
+            git add public/standings-2026-27.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh 2026-27 NBA schedule snapshot'
             git push origin HEAD:main
@@ -39,8 +42,14 @@ jobs:
           git worktree add /tmp/courtside-pages origin/gh-pages
           cp public/season-2026-27.json /tmp/courtside-pages/season-2026-27.json
           cp public/recent-boxscores.json /tmp/courtside-pages/recent-boxscores.json
+          if [ -f public/standings-2026-27.json ]; then
+            cp public/standings-2026-27.json /tmp/courtside-pages/standings-2026-27.json
+          fi
           cd /tmp/courtside-pages
           git add season-2026-27.json recent-boxscores.json
+          if [ -f standings-2026-27.json ]; then
+            git add standings-2026-27.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m 'Publish refreshed NBA schedule'
             git push origin HEAD:gh-pages
